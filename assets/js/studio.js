@@ -51,6 +51,7 @@ function refresh(){
   contactTitle.textContent=demo?'Request a free demo class.':updates?'Course and workshop updates':defaults[0];
   hint.textContent=demo?'Tell us what you want to learn and when you’re available. We’ll reply by email to arrange a time.':updates?'Ask to receive news about upcoming courses, workshops and career guidance by email.':defaults[1];
   form.querySelector('output').textContent='';
+  form.querySelector('output').removeAttribute('style');
 }
 function addTopic(value){
   if(!Array.from(topic.options).some(o=>o.value===value))topic.add(new Option(value,value));
@@ -64,11 +65,40 @@ document.querySelectorAll('a[href="#contact"]').forEach(link=>{
 });
 choices.forEach(item=>addTopic('Project – '+item.textContent));
 topic.onchange=refresh;
-form.onsubmit=event=>{
+let submissionId;
+form.onsubmit=async event=>{
   event.preventDefault();
-  if(!form.reportValidity()||form.elements.website.value)return;
-  const data=new FormData(form);
-  const body=['Hello VH Global Technologies,', '', 'Enquiry: '+topic.value, data.get('message'), '', data.get('name'),data.get('email'),data.get('mobile') ? 'Mobile: '+data.get('mobile') : ''].join('\n');
-  form.querySelector('output').textContent='Please send the draft in your email app. If it did not open, email info@vhglobaltech.com directly.';
-  window.location.href='mailto:info@vhglobaltech.com?subject='+encodeURIComponent(topic.value)+'&body='+encodeURIComponent(body);
+  const button=form.querySelector('button[type="submit"]');
+  if(button.disabled||!form.reportValidity())return;
+  const status=form.querySelector('output');
+  button.disabled=true;
+  button.textContent='Sending…';
+  status.removeAttribute('style');
+  status.textContent='Sending your enquiry…';
+  try{
+    if(!submissionId)submissionId=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+    const data=new URLSearchParams(new FormData(form));
+    data.set('submissionId',submissionId);
+    const response=await fetch(form.action,{method:'POST',body:data,redirect:'error',headers:{Accept:'application/json','X-VHGT-Form':'enquiry'}});
+    const contentType=response.headers.get('content-type')||'';
+    if(!contentType.includes('application/json'))throw new Error('Unexpected response');
+    const result=await response.json();
+    if(!response.ok||result.ok!==true){
+      status.textContent=typeof result.message==='string'&&result.message?result.message:'We could not send your enquiry. Please try again or email info@vhglobaltech.com.';
+      return;
+    }
+    submissionId=null;
+    form.reset();
+    refresh();
+    status.textContent='Thank you! Your enquiry has been submitted. We’ll be in touch.';
+    status.style.cssText='display:block;background:#e7f6ed;color:#155c37;border:1px solid #94d5ac;border-radius:8px;padding:16px;font-weight:800;margin-top:16px';
+    status.focus();
+  }catch(error){
+    status.textContent='We could not send your enquiry. Please try again or email info@vhglobaltech.com.';
+  }finally{
+    button.disabled=false;
+    const arrow=document.createElement('span');
+    arrow.textContent='↗';
+    button.replaceChildren('Submit enquiry ',arrow);
+  }
 };
