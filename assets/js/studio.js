@@ -64,32 +64,11 @@ document.querySelectorAll('a[href="#contact"]').forEach(link=>{
 });
 choices.forEach(item=>addTopic('Project – '+item.textContent));
 topic.onchange=refresh;
-form.onsubmit=async event=>{
+form.onsubmit=event=>{
   event.preventDefault();
-  if(!form.reportValidity())return;
-  const button=form.querySelector('button[type="submit"]');
-  const status=form.querySelector('output');
-  button.disabled=true;
-  button.textContent='Sending…';
-  status.textContent='Sending your enquiry…';
-  try{
-    const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-    const contentType=response.headers.get('content-type')||'';
-    if(!contentType.includes('application/json'))throw new Error('Unexpected response');
-    const result=await response.json();
-    if(!response.ok||result.ok!==true){
-      status.textContent=typeof result.message==='string'&&result.message?result.message:'We could not send your enquiry. Please try again or email info@vhglobaltech.com.';
-      return;
-    }
-    form.reset();
-    refresh();
-    status.textContent=typeof result.message==='string'&&result.message?result.message:'Your enquiry has been sent.';
-  }catch(error){
-    status.textContent='We could not send your enquiry. Please try again or email info@vhglobaltech.com.';
-  }finally{
-    button.disabled=false;
-    const arrow=document.createElement('span');
-    arrow.textContent='↗';
-    button.replaceChildren('Send enquiry ',arrow);
-  }
+  if(!form.reportValidity()||form.elements.website.value)return;
+  const data=new FormData(form);
+  const body=['Hello VH Global Technologies,', '', 'Enquiry: '+topic.value, data.get('message'), '', data.get('name'),data.get('email')].join('\n');
+  form.querySelector('output').textContent='Please send the draft in your email app. If it did not open, email info@vhglobaltech.com directly.';
+  window.location.href='mailto:info@vhglobaltech.com?subject='+encodeURIComponent(topic.value)+'&body='+encodeURIComponent(body);
 };
