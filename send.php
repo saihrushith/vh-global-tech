@@ -44,6 +44,13 @@ if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 24576) {
 $name = field('name', 100);
 $email = field('email', 254);
 $topic = field('topic', 100);
+$mobile = field('mobile', 24);
+if ($mobile !== '') {
+    $digits = preg_replace('/[^0-9]/', '', $mobile);
+    if (!preg_match('/^\+?[0-9 ()-]+$/D', $mobile) || strlen($digits) < 7 || strlen($digits) > 15) {
+        respond(422, 'Please enter a mobile number with 7 to 15 digits.');
+    }
+}
 $message = field('message', 1200);
 if ($name === '' || $topic === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(422, 'Enter your name, a valid email address and an enquiry topic.');
@@ -69,7 +76,8 @@ ftruncate($file, 0);
 fwrite($file, json_encode($window));
 fclose($file);
 
-$body = "Website enquiry\r\n\r\nTopic: $topic\r\nName: $name\r\nEmail: $email\r\n\r\nMessage:\r\n$message";
+$mobileLine = $mobile === '' ? '' : "\r\nMobile: $mobile";
+$body = "Website enquiry\r\n\r\nTopic: $topic\r\nName: $name\r\nEmail: $email$mobileLine\r\n\r\nMessage:\r\n$message";
 $headers = [
     'From' => 'VH Global Technologies <' . INBOX . '>',
     'Reply-To' => $email,

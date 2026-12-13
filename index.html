@@ -120,6 +120,7 @@
 <label>I'm interested in<select name="topic"><option>General enquiry</option></select></label>
 <label>Your name<input required name="name" maxlength="100" autocomplete="name"></label>
 <label>Email address<input required type="email" name="email" maxlength="254" autocomplete="email"></label>
+<label>Mobile number <span>(optional)</span><input type="tel" name="mobile" autocomplete="tel" maxlength="24" pattern="\+?(?:(?:[ ]|-|\(|\))*[0-9]){7,15}(?:[ ]|-|\(|\))*" aria-describedby="mobile-help" title="Enter 7 to 15 digits. You may include spaces, hyphens, parentheses and a leading plus sign."></label><small id="mobile-help">Use 7–15 digits, including the country code if needed.</small>
 <label>Message<textarea name="message" rows="3" maxlength="1200" placeholder="Add details or ask a question (optional)"></textarea></label>
 <label class="contact-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn" type="submit">Send enquiry <span>↗</span></button><small>We’ll reply to the email address you provide.</small><output role="status" aria-live="polite"></output></form></div></section>
 </main>
