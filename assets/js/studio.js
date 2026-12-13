@@ -51,6 +51,7 @@ function refresh(){
   contactTitle.textContent=demo?'Request a free demo class.':updates?'Course and workshop updates':defaults[0];
   hint.textContent=demo?'Tell us what you want to learn and when you’re available. We’ll reply by email to arrange a time.':updates?'Ask to receive news about upcoming courses, workshops and career guidance by email.':defaults[1];
   form.querySelector('output').textContent='';
+  form.querySelector('output').removeAttribute('style');
 }
 function addTopic(value){
   if(!Array.from(topic.options).some(o=>o.value===value))topic.add(new Option(value,value));
@@ -64,16 +65,21 @@ document.querySelectorAll('a[href="#contact"]').forEach(link=>{
 });
 choices.forEach(item=>addTopic('Project – '+item.textContent));
 topic.onchange=refresh;
+let submissionId;
 form.onsubmit=async event=>{
   event.preventDefault();
-  if(!form.reportValidity())return;
   const button=form.querySelector('button[type="submit"]');
+  if(button.disabled||!form.reportValidity())return;
   const status=form.querySelector('output');
   button.disabled=true;
   button.textContent='Sending…';
+  status.removeAttribute('style');
   status.textContent='Sending your enquiry…';
   try{
-    const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    if(!submissionId)submissionId=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+    const data=new URLSearchParams(new FormData(form));
+    data.set('submissionId',submissionId);
+    const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
     const contentType=response.headers.get('content-type')||'';
     if(!contentType.includes('application/json'))throw new Error('Unexpected response');
     const result=await response.json();
@@ -81,15 +87,18 @@ form.onsubmit=async event=>{
       status.textContent=typeof result.message==='string'&&result.message?result.message:'We could not send your enquiry. Please try again or email info@vhglobaltech.com.';
       return;
     }
+    submissionId=null;
     form.reset();
     refresh();
-    status.textContent=typeof result.message==='string'&&result.message?result.message:'Your enquiry has been sent.';
+    status.textContent='Thank you! Your enquiry has been submitted. We’ll be in touch.';
+    status.style.cssText='display:block;background:#e7f6ed;color:#155c37;border:1px solid #94d5ac;border-radius:8px;padding:16px;font-weight:800;margin-top:16px';
+    status.focus();
   }catch(error){
     status.textContent='We could not send your enquiry. Please try again or email info@vhglobaltech.com.';
   }finally{
     button.disabled=false;
     const arrow=document.createElement('span');
     arrow.textContent='↗';
-    button.replaceChildren('Send enquiry ',arrow);
+    button.replaceChildren('Submit enquiry ',arrow);
   }
 };
