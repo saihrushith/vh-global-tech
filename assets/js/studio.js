@@ -68,7 +68,7 @@ form.onsubmit=event=>{
   event.preventDefault();
   if(!form.reportValidity()||form.elements.website.value)return;
   const data=new FormData(form);
-  const body=['Hello VH Global Technologies,', '', 'Enquiry: '+topic.value, data.get('message'), '', data.get('name'),data.get('email')].join('\n');
+  const body=['Hello VH Global Technologies,', '', 'Enquiry: '+topic.value, data.get('message'), '', data.get('name'),data.get('email'),data.get('mobile') ? 'Mobile: '+data.get('mobile') : ''].join('\n');
   form.querySelector('output').textContent='Please send the draft in your email app. If it did not open, email info@vhglobaltech.com directly.';
   window.location.href='mailto:info@vhglobaltech.com?subject='+encodeURIComponent(topic.value)+'&body='+encodeURIComponent(body);
 };
