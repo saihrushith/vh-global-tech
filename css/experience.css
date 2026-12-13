@@ -1,0 +1,70 @@
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+.read-progress{position:absolute;inset:auto 0 -2px;height:3px;transform:scaleX(0);transform-origin:left;background:#2351f5}
+#projects{padding-bottom:0}
+.growth{background:#091c46;color:white}
+.growth .intro>p,.channels p{color:#cedbf4}
+.growth .intro .label{color:#93baff}
+.growth-layout,.pathway,.partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.channels h3{font-size:22px}
+.channels p{margin:10px 0 28px}
+.calculator{background:white;border-radius:20px;color:#081637;padding:8%;min-width:0}
+.calculator p,.calculator small,.pathway p,.partner-grid p,.tool-grid p{color:#53617a}
+.calculator p,.path-lead p,.partner-grid p{margin:14px 0 24px}
+.calculator label{font-weight:700;font-size:14px;display:block}
+.calculator output{float:right;color:#234fe5}
+.calculator input{accent-color:#234fe5;padding:0;margin:12px 0 22px;cursor:pointer}
+.estimates{display:flex;justify-content:space-between;gap:8px;background:#eef3ff;padding:18px;border-radius:10px;font-size:13px;margin-bottom:14px}
+.estimates strong{display:block;color:#234fe5;font-size:clamp(18px,2vw,28px)}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:42px}
+.tool-grid article{display:flex;gap:20px;border-top:1px solid #dce4f2;padding-top:26px}
+.tool-grid h3{font-size:21px;margin-bottom:10px}
+.tool-grid p{font-size:15px}
+.pathway{align-items:start}
+.path-lead{position:sticky;top:calc(90px + 4vh)}
+.phone{max-width:350px;padding:19px;border:1px solid #d3deef;box-shadow:0 15px 50px #102f780f;border-radius:24px}
+.phone-bar,.phone-line,.event-art{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px}
+.phone-bar span{color:#234fe5}
+.event-art{overflow:hidden;background:linear-gradient(120deg,#2449fd,#5122af);color:white;font-size:36px;line-height:1;letter-spacing:-.05em;margin:14px 0;padding:18px;border-radius:12px}
+.event-art i{font:100px/.9 Arial;color:#c5f984}
+.phone-status{background:#081637;color:white;text-align:center;padding:10px;margin-top:14px;border-radius:10px;font-weight:700}
+.milestones article{padding:54px 0 54px 32px;border-left:3px solid #dfe6f5;position:relative}
+.milestones article:before{content:"";position:absolute;top:60px;left:-8px;width:13px;height:13px;border-radius:50%;background:#aac0ff}
+.milestones .current{border-color:#234fe5}
+.milestones .current:before{background:#234fe5;box-shadow:0 0 0 6px #e4ecff}
+.milestones small{color:#234fe5;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.milestones h3{font-size:clamp(26px,2.6vw,36px);margin:18px 0}
+.milestones b{display:block;margin-top:20px;font-size:14px}
+.partner-grid{gap:24px;align-items:stretch}
+.partner-grid article{background:white;border-radius:16px;overflow:hidden}
+.partner-grid img{width:100%;height:240px;object-fit:cover;display:block}
+.partner-grid article>div{padding:32px}
+@media(max-width:920px){.growth-layout,.pathway{gap:5%}.tool-grid{grid-template-columns:1fr 1fr}.calculator{padding:6%}.estimates{padding:12px}.partner-grid article>div{padding:22px}}
+@media(max-width:740px){
+.growth-layout,.pathway,.partner-grid,.tool-grid{grid-template-columns:100%;gap:28px}
+.path-lead{position:static}.phone{max-width:none}
+.milestones article{padding:28px 0 28px 22px}.milestones article:before{top:33px}
+.calculator label,.estimates{font-size:12px}.calculator{padding:18px}
+.calculator output{float:none;margin-left:6px}
+.partner-grid img{height:190px}
+}
+@media(max-height:690px){.path-lead{position:static}}
+@keyframes arrive{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes open-demo{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fill-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+.hero .label,.hero h1,.hero p,.actions,.paths a,.arrived{animation:arrive 500ms var(--ease-out) backwards;animation-delay:var(--delay,0ms)}
+.hero h1{--delay:60ms}.hero p{--delay:120ms}.actions{--delay:180ms}
+.paths a:nth-child(2){--delay:60ms}.paths a:nth-child(3){--delay:120ms}
+.showcase-visual.arrived,.calculator.arrived,.phone.arrived{animation-name:open-demo}
+.arrived .cloud-chart b{transform-origin:left;animation:fill-bar 500ms var(--ease-out) 80ms backwards}
+.services article,.learn-course,.partner-grid article,.paths svg,.event-art i{transition:transform 250ms var(--ease-out)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.services article:hover,.learn-course:hover,.partner-grid article:hover{transform:translateY(-5px)}
+.paths a:hover svg{transform:scale(1.1)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.btn:hover{transform:none}}
+@media(min-width:881px) and (max-width:1050px){#navigation{gap:16px;font-size:14px}.bar .btn{padding-inline:15px}}
+@media(max-width:480px){.doc-result{grid-template-columns:1fr}.doc-preview{display:none}.doc-fields div span,.doc-fields div strong,.demo-footnote{font-size:12px}}
+
+.contact-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important} #contact button:disabled{opacity:.65;cursor:wait} #contact output{display:block;min-height:1.5em;margin-top:10px;line-height:1.5}
