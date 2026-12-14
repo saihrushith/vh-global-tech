@@ -28,7 +28,7 @@
         reveals.unobserve(target);
       });
     },{rootMargin:'0px 0px -4% 0px'});
-    document.querySelectorAll('.intro,.service-catalog article,.brand-row figure,.steps div,.showcase-heading,.showcase-copy,.showcase-visual,.mini-showcase,.channels,.calculator,.tool-grid article,.founder figure,.founder>div,.partner-grid article,.learn-faq-intro,.learn-faq-list details,.contact>div,form').forEach(el=>reveals.observe(el));
+    document.querySelectorAll('.intro,.service-catalog article,.brand-row .brand-card,.steps div,.showcase-heading,.showcase-copy,.showcase-visual,.mini-showcase,.channels,.calculator,.tool-grid article,.founder figure,.founder>div,.partner-grid article,.learn-faq-intro,.learn-faq-list details,.contact>div,form').forEach(el=>reveals.observe(el));
   }
   const progress=document.querySelector('.read-progress');
   let frame=0;
