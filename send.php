@@ -210,7 +210,7 @@ $headers = [
     'Content-Type' => 'text/html; charset=UTF-8',
     'Content-Transfer-Encoding' => 'quoted-printable'
 ];
-$subject = strpos($topic, 'Free demo') === 0 ? 'Free demo request' : 'New website enquiry';
+$subject = 'New website enquiry';
 try {
     $sent = function_exists('mail') && @mail(INBOX, 'VH Global Technologies | ' . $subject,
         quoted_printable_encode($body), $headers, '-f' . INBOX);
