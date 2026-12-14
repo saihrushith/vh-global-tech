@@ -1,6 +1,6 @@
 (() => {
   const find = id => document.getElementById(id);
-  const money = amount => 'â‚¹' + Math.round(amount).toLocaleString('en-IN');
+  const money = amount => '₹' + Math.round(amount).toLocaleString('en-IN');
   function calculate(){
     const spend=+find('budget').value, cpc=+find('click').value, percent=+find('rate').value;
     find('budgetVal').value=money(spend);
@@ -28,24 +28,14 @@
         reveals.unobserve(target);
       });
     },{rootMargin:'0px 0px -4% 0px'});
-    document.querySelectorAll('.intro,.services article,.steps div,.showcase-heading,.showcase-copy,.showcase-visual,.mini-showcase,.channels,.calculator,.tool-grid article,.learn-heading,.learn-course,.phone,.milestones article,.learn-demo-panel,.founder figure,.founder>div,.partner-grid article,.learn-faq-intro,.learn-faq-list details,.contact>div,form').forEach(el=>reveals.observe(el));
+    document.querySelectorAll('.intro,.service-catalog article,.brand-row figure,.steps div,.showcase-heading,.showcase-copy,.showcase-visual,.mini-showcase,.channels,.calculator,.tool-grid article,.founder figure,.founder>div,.partner-grid article,.learn-faq-intro,.learn-faq-list details,.contact>div,form').forEach(el=>reveals.observe(el));
   }
-  const milestones=[...document.querySelectorAll('.milestones article')];
   const progress=document.querySelector('.read-progress');
-  const status=document.querySelector('.phone-status');
-  const symbol=document.querySelector('.event-art i');
-  let active=-1,frame=0;
+  let frame=0;
   function draw(){
     frame=0;
     const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-    const current=Math.max(0,milestones.filter(el=>el.getBoundingClientRect().top<innerHeight*.55).length-1);
     progress.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/max))+')';
-    if(current!==active){
-      active=current;
-      milestones.forEach((el,i)=>el.classList.toggle('current',i===current));
-      status.textContent=milestones[current].dataset.state;
-      symbol.style.transform='rotate('+current*45+'deg)';
-    }
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
   window.addEventListener('scroll',schedule,{passive:true});

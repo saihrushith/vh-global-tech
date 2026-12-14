@@ -11,10 +11,10 @@ const examples = [
     ['Milk','Order 18 packs','12 in stock · Minimum 30 packs'],
     ['Rice','Stock level healthy','42 in stock · Minimum 25 bags'],
     ['Bread','Order 8 loaves','7 in stock · Minimum 15 loaves']]],
-  ['Full stack classroom','A trainer can check the progress of a cohort, review assignments and see which students may need help before the next class.',[
-    ['Lessons','18 of 24 learners finished','Module 3 · Building a registration form'],
-    ['Submissions','15 projects submitted','12 reviewed · 3 awaiting feedback'],
-    ['Next class','Connecting an API','Saturday at 10 am · Practice session']]]
+  ['Production orders','Check which orders are ready for assembly and which need parts. Select a stage to view the next action.',[
+    ['Materials','Order #201 · Awaiting parts','12 bearings due on Monday'],
+    ['Assembly','Order #202 · In progress','8 of 12 assemblies complete'],
+    ['Dispatch','Order #203 · Ready to ship','Inspection complete · 10 units packed']]]
 ];
 const choices = document.querySelectorAll('.choices button');
 function chooseExample(i){
@@ -42,14 +42,7 @@ choices.forEach((button,index)=>button.onclick=()=>chooseExample(index));
 chooseExample(0);
 const form=document.querySelector('form');
 const topic=form.elements.topic;
-const contactTitle=document.querySelector('#contactHeading');
-const hint=document.querySelector('#hint');
-const defaults=[contactTitle.textContent,hint.textContent];
 function refresh(){
-  const demo=topic.value.startsWith('Free demo');
-  const updates=topic.value.includes('updates');
-  contactTitle.textContent=demo?'Request a free demo class.':updates?'Course and workshop updates':defaults[0];
-  hint.textContent=demo?'Tell us what you want to learn and when you’re available. We’ll reply by email to arrange a time.':updates?'Ask to receive news about upcoming courses, workshops and career guidance by email.':defaults[1];
   form.querySelector('output').textContent='';
   form.querySelector('output').removeAttribute('style');
 }
